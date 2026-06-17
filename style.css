@@ -7,7 +7,7 @@
 }
 
 body {
-    background-color: #f5e6ca; /* Cream/beige background matching your design */
+    background-color: #f5e6ca; 
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -16,7 +16,7 @@ body {
     padding: 20px;
 }
 
-/* Top Header / Actions */
+
 .top-bar {
     width: 100%;
     max-width: 1000px;
@@ -26,7 +26,7 @@ body {
 }
 
 .btn {
-    background-color: #b06a24; /* Warm brown color */
+    background-color: #b06a24; 
     color: white;
     border: none;
     padding: 12px 24px;
@@ -55,7 +55,7 @@ body {
     flex-grow: 1;
 }
 
-/* Card Rows Layout */
+
 .card-row {
     display: flex;
     justify-content: center;
@@ -64,14 +64,14 @@ body {
     padding: 10px 0;
 }
 
-/* Clothing Cards Styling */
+
 .cloth-card {
     background-color: white;
     border: 2px solid #ddd;
     border-radius: 16px;
     width: 140px;
     height: 190px;
-    margin-left: -25px; /* Overlapping effect */
+    margin-left: -25px; 
     box-shadow: 0 8px 16px rgba(0,0,0,0.08);
     transition: transform 0.3s ease, z-index 0.3s;
     cursor: pointer;
@@ -83,12 +83,12 @@ body {
     position: relative;
 }
 
-/* First card in the row won't have negative margin */
+
 .cloth-card:first-child {
     margin-left: 0;
 }
 
-/* Center card emphasis effect */
+
 .cloth-card.center-active {
     transform: scale(1.1);
     z-index: 10;
@@ -101,35 +101,33 @@ body {
     transform: scale(1.15);
 }
 
-/* Bottom Action Button */
+
 .bottom-bar {
     margin-top: 30px;
     margin-bottom: 10px;
 }
 
-/* ======================================================= */
-/* RESPONSIVE MEDIA QUERIES                                */
-/* ======================================================= */
+ 
 
-/* 📱 Tablet View (Width up to 768px) */
+/*  Tablet View (Width up to 768px) */
 @media (max-width: 768px) {
     .cloth-card {
         width: 110px;
         height: 150px;
-        margin-left: -15px; /* Reduce overlap slightly */
+        margin-left: -15px; 
     }
     .cloth-card.center-active {
         transform: scale(1.08);
     }
 }
 
-/* 📱 Mobile Phone View (Width up to 480px) */
+
 @media (max-width: 480px) {
     body {
         padding: 15px;
     }
 
-    /* Enables smooth swipe gesture for cards instead of squeezing them */
+    
     .card-row {
         justify-content: flex-start;
         overflow-x: auto; 
@@ -138,7 +136,6 @@ body {
         -webkit-overflow-scrolling: touch;
     }
 
-    /* Hide ugly scrollbars while keeping swipe active */
     .card-row::-webkit-scrollbar {
         display: none;
     }
@@ -146,8 +143,8 @@ body {
     .cloth-card {
         width: 120px;
         height: 160px;
-        margin-left: 10px; /* Removes negative overlap on phones for clarity */
-        flex-shrink: 0; /* Prevents cards from getting crushed */
+        margin-left: 10px; 
+        flex-shrink: 0; 
         scroll-snap-align: center;
     }
 
@@ -160,7 +157,7 @@ body {
     }
     
     .btn {
-        width: 100%; /* Full width touch-friendly buttons */
+        width: 100%; 
         text-align: center;
     }
     
@@ -168,13 +165,13 @@ body {
         justify-content: center;
     }
 }
-/* Animation target: Sirf wahi active card ghumega */
+
 .card-spinning {
     animation: spinCard 0.4s linear infinite;
     pointer-events: none;
 }
 
-/* 3D Y-axis ya X-axis rotation effect */
+
 @keyframes spinCard {
     0% {
         transform: scale(1.1) rotateX(0deg);
@@ -184,7 +181,6 @@ body {
     }
 }
 
-/* Spinning ke time thoda blur effect taaki speed lage */
 .card-spinning {
     filter: blur(1.5px);
 }
