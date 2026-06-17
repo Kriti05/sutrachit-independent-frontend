@@ -1,0 +1,190 @@
+/* Base Styling & Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f5e6ca; /* Cream/beige background matching your design */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+}
+
+/* Top Header / Actions */
+.top-bar {
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+.btn {
+    background-color: #b06a24; /* Warm brown color */
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.btn:hover {
+    background-color: #94551a;
+    transform: translateY(-2px);
+}
+
+/* Main Workspace Container */
+.workspace {
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1;
+}
+
+/* Card Rows Layout */
+.card-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 10px 0;
+}
+
+/* Clothing Cards Styling */
+.cloth-card {
+    background-color: white;
+    border: 2px solid #ddd;
+    border-radius: 16px;
+    width: 140px;
+    height: 190px;
+    margin-left: -25px; /* Overlapping effect */
+    box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, z-index 0.3s;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    color: #666;
+    position: relative;
+}
+
+/* First card in the row won't have negative margin */
+.cloth-card:first-child {
+    margin-left: 0;
+}
+
+/* Center card emphasis effect */
+.cloth-card.center-active {
+    transform: scale(1.1);
+    z-index: 10;
+    border-color: #b06a24;
+    box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+}
+
+.cloth-card:hover {
+    z-index: 12;
+    transform: scale(1.15);
+}
+
+/* Bottom Action Button */
+.bottom-bar {
+    margin-top: 30px;
+    margin-bottom: 10px;
+}
+
+/* ======================================================= */
+/* RESPONSIVE MEDIA QUERIES                                */
+/* ======================================================= */
+
+/* 📱 Tablet View (Width up to 768px) */
+@media (max-width: 768px) {
+    .cloth-card {
+        width: 110px;
+        height: 150px;
+        margin-left: -15px; /* Reduce overlap slightly */
+    }
+    .cloth-card.center-active {
+        transform: scale(1.08);
+    }
+}
+
+/* 📱 Mobile Phone View (Width up to 480px) */
+@media (max-width: 480px) {
+    body {
+        padding: 15px;
+    }
+
+    /* Enables smooth swipe gesture for cards instead of squeezing them */
+    .card-row {
+        justify-content: flex-start;
+        overflow-x: auto; 
+        padding: 15px 10px;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Hide ugly scrollbars while keeping swipe active */
+    .card-row::-webkit-scrollbar {
+        display: none;
+    }
+
+    .cloth-card {
+        width: 120px;
+        height: 160px;
+        margin-left: 10px; /* Removes negative overlap on phones for clarity */
+        flex-shrink: 0; /* Prevents cards from getting crushed */
+        scroll-snap-align: center;
+    }
+
+    .cloth-card:first-child {
+        margin-left: 10px;
+    }
+
+    .cloth-card.center-active {
+        transform: none; 
+    }
+    
+    .btn {
+        width: 100%; /* Full width touch-friendly buttons */
+        text-align: center;
+    }
+    
+    .top-bar {
+        justify-content: center;
+    }
+}
+/* Animation target: Sirf wahi active card ghumega */
+.card-spinning {
+    animation: spinCard 0.4s linear infinite;
+    pointer-events: none;
+}
+
+/* 3D Y-axis ya X-axis rotation effect */
+@keyframes spinCard {
+    0% {
+        transform: scale(1.1) rotateX(0deg);
+    }
+    100% {
+        transform: scale(1.1) rotateX(360deg);
+    }
+}
+
+/* Spinning ke time thoda blur effect taaki speed lage */
+.card-spinning {
+    filter: blur(1.5px);
+}
